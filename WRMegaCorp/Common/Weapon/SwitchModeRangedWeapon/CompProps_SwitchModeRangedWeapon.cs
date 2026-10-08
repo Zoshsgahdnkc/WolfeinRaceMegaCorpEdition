@@ -7,7 +7,7 @@ public class CompProps_SwitchModeRangedWeapon: CompProperties
 {
     public List<RangedMode> rangedModes;
     
-    public CompProps_SwitchModeRangedWeapon() => this.compClass = typeof(Comp_SwitchModeRangedWeapon);
+    public CompProps_SwitchModeRangedWeapon() => this.compClass ??= typeof(Comp_SwitchModeRangedWeapon);
 }
 
 public class RangedMode

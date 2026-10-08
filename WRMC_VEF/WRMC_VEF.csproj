@@ -9,6 +9,7 @@
         <LangVersion>latest</LangVersion>
         <Configurations>Debug;Release;VEF</Configurations>
         <Platforms>AnyCPU</Platforms>
+        <RootNamespace>VEF</RootNamespace>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)' == 'VEF' ">

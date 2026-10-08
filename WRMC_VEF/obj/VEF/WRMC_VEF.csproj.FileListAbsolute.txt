@@ -1,0 +1,10 @@
+D:\SteamLibrary\steamapps\common\RimWorld\Mods\Wolfein Race MegaCorp Edition\OptionalLoaded\VEF\1.6\Assemblies\WRMC_VEF.dll
+D:\SteamLibrary\steamapps\common\RimWorld\Mods\Wolfein Race MegaCorp Edition\OptionalLoaded\VEF\1.6\Assemblies\WRMC_VEF.pdb
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.csproj.AssemblyReference.cache
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.AssemblyInfoInputs.cache
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.AssemblyInfo.cs
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.csproj.CoreCompileInputs.cache
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.sourcelink.json
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.dll
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.pdb

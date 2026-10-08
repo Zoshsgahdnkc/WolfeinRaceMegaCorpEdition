@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text;
 using AncotLibrary;
 using HarmonyLib;
+using MVCF;
 using MVCF.Utilities;
 using RimWorld;
 using RimWorld.QuestGen;
@@ -77,7 +78,42 @@ public class Comp_SwitchModeRangedWeapon_VEF: ThingComp, IPawnWeaponGizmoProvide
             });
             Command_Action command = commandAction;
             yield return (Gizmo) command;
+            if (DebugSettings.ShowDevGizmos)
+            {
+                var logGizmo = new Command_Action();
+                logGizmo.defaultLabel = "Print Verb in Log";
+                logGizmo.action = (() =>
+                {
+                    var sb = new StringBuilder();
+                    sb.Append("[WRMC+MVCF SwtichModeRangedWeapon Verb Log]\nVerb Logs Start=============\n");
+                    TryGetVerbList(out var verbs);
+                    sb.Append($"Current First Priority verb: {getReportLabel(verbs[0])}\n");
+                    foreach (var verb in verbs)
+                    {
+                        sb.Append($"verb: {getReportLabel(verb)}, tool: {verb.tool != null}, managed: {verb.Managed()!=null}, in manager: {CurrentWielder.Manager().AllVerbs.Contains(verb)}\n");
+                    }
+                    sb.Append("Manager All Verbs:\n");
+                    var available = CurrentWielder.Manager().CurrentlyUseableRangedVerbs;
+                    foreach (var allVerb in CurrentWielder.Manager().AllVerbs)
+                    {
+                        sb.Append($"{getReportLabel(allVerb)}|{available.Contains(allVerb.Managed())},");
+                    }
+                    sb.Append("\nCaster Tracker All Verbs:\n");
+                    foreach (var verb in CurrentWielder.verbTracker.AllVerbs)
+                    {
+                        sb.Append($"verb: {getReportLabel(verb)}, tool: {verb.tool != null}, managed: {verb.Managed()!=null}, in manager: {CurrentWielder.Manager().AllVerbs.Contains(verb)}\n");
+                    }
+                    sb.Append($"===============Verb Logs End ;)");
+                    Log.Message(sb.ToString());
+                });
+                yield return logGizmo;
+            }
         }
+    }
+
+    private string getReportLabel(Verb verb)
+    {
+        return verb.tool == null ? verb.ReportLabel : verb.tool.label+"+"+verb.GetType().ToString();
     }
     
     private void ApplyCurrentRangedMode()
@@ -154,6 +190,7 @@ public class Comp_SwitchModeRangedWeapon_VEF: ThingComp, IPawnWeaponGizmoProvide
         {
             // MVCF
             addedVerb.CasterPawn.Manager().RemoveVerb(addedVerb);
+            verbs.Remove(addedVerb);
         }
         this.addedVerbs.Clear();
     }
@@ -161,30 +198,31 @@ public class Comp_SwitchModeRangedWeapon_VEF: ThingComp, IPawnWeaponGizmoProvide
     public void RemoveDefaultRangedVerbs()
     {
         List<Verb> verbs;
+        List<Verb> toRemove = new List<Verb>();
         if (!this.TryGetVerbList(out verbs))
             return;
         ThingWithComps owner = this.parent;
         if (owner?.def?.Verbs == null)
             return;
-        verbs.RemoveAll((Predicate<Verb>) (verb =>
+        foreach (var verb in verbs)
         {
             if (verb == null || verb.EquipmentSource != owner)
-                return false;
+                break;
             // 如果是近战
             if (verb.tool != null)
-                return false;
+                break;
             foreach (VerbProperties prop in owner.def.Verbs)
             {
                 if (verb.verbProps == prop)
                 {
-                    WRMC_Utils.LogDebugMessage($"Remove Verb {verb.ReportLabel} from Weapon {parent.Label}");
+                    WRMC_Utils.LogDebugMessage($"Removing Default Verb {verb.ReportLabel} from Weapon {parent.Label}");
+                    toRemove.Add(verb);
                     // MVCF
-                    verb.CasterPawn.Manager().RemoveVerb(verb);
-                    return true;
+                    // verb.InitializeManaged(CurrentWielder.verbTracker);
                 }
             }
-            return false;
-        }));
+        }
+        verbs.RemoveAll(v => toRemove.Contains(v));
     }
     
     public bool AddCurrentRangedVerbs()
@@ -212,14 +250,21 @@ public class Comp_SwitchModeRangedWeapon_VEF: ThingComp, IPawnWeaponGizmoProvide
         instance.verbTracker = compEquippable.verbTracker;
         instance.loadID = Verb.CalculateUniqueLoadID(compEquippable.verbTracker.directOwner, CurrentModeIndex);
         
-        instance.Notify_PickedUp();
-        verbs.Insert(0, instance);
-        this.addedVerbs.Add(instance);
-        
         // MVCF兼容
         WRMC_Utils.LogDebugMessage($"Initialize MVCF Verb for verb {instance.ReportLabel}");
-        MVCF.Utilities.ManagedVerbUtility.InitializeManaged(instance, compEquippable.verbTracker);
-        
+        instance.InitializeManaged(compEquippable.verbTracker);
+        if (!instance.CasterPawn.Manager().AllVerbs.Contains(instance))
+        {
+            instance.CasterPawn.Manager().AddVerb(instance, VerbSource.Equipment);
+        }
+        instance.Notify_PickedUp();
+        verbs.Insert(0, instance);
+        // instance.CasterPawn.Manager().AddVerb(instance, VerbSource.Equipment);
+        this.addedVerbs.Add(instance);
+
+        // var sb = new StringBuilder();
+        // currentWielder.verbTracker.AllVerbs.ForEach(v => sb.Append(", " + v.ReportLabel));
+        // WRMC_Utils.LogDebugMessage($"Current Verbs: {sb}");
         return true;
     }
     
@@ -257,7 +302,7 @@ public class Comp_SwitchModeRangedWeapon_VEF: ThingComp, IPawnWeaponGizmoProvide
     
     private void MarkVerbRebuildPending()
     {
-        WRMC_Utils.LogDebugMessage("Marking Verb Rebuild Pending...");
+        WRMC_Utils.LogDebugMessage("(Loaded With VEF)Marking Verb Rebuild Pending...");
         this.verbsInitialized = false;
         this.pendingVerbRebuild = true;
         this.nextVerbRebuildRetryTick = 0;

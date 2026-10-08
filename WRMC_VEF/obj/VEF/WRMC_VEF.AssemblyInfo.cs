@@ -10,12 +10,12 @@
 using System;
 using System.Reflection;
 
-[assembly: System.Reflection.AssemblyCompanyAttribute("VEF")]
+[assembly: System.Reflection.AssemblyCompanyAttribute("WRMC_VEF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("VEF")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b7f9786e18d75ea2cd8af240213f36bf7704e116")]
-[assembly: System.Reflection.AssemblyProductAttribute("VEF")]
-[assembly: System.Reflection.AssemblyTitleAttribute("VEF")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6fd988482457bb059ca0a09732be77bbf24e66f3")]
+[assembly: System.Reflection.AssemblyProductAttribute("WRMC_VEF")]
+[assembly: System.Reflection.AssemblyTitleAttribute("WRMC_VEF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
 
 // 由 MSBuild WriteCodeFragment 类生成。

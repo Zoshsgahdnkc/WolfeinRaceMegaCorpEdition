@@ -10,7 +10,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExtraGenes", "ExtraGenes\Ex
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiotechAndVNPE", "..\BiotechAndVNPE\BiotechAndVNPE\BiotechAndVNPE.csproj", "{EBCAA3DF-ED56-4F37-9755-8A2A01C2F536}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VEF", "VEF\VEF.csproj", "{6DCA33B0-73B2-4CB1-B2BA-D274A989BEA0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WRMC_VEF", "WRMC_VEF\WRMC_VEF.csproj", "{6DCA33B0-73B2-4CB1-B2BA-D274A989BEA0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
