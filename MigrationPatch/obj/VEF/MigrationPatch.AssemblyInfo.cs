@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MigrationPatch")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("VEF")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6fd988482457bb059ca0a09732be77bbf24e66f3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7470f66f61612ade9fd4fded41cb9dbdf51b8b78")]
 [assembly: System.Reflection.AssemblyProductAttribute("MigrationPatch")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MigrationPatch")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

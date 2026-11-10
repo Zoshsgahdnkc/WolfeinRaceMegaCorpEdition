@@ -1,5 +1,6 @@
 using RimWorld;
 using Verse;
+using Verse.Sound;
 
 namespace WRMegaCorp
 {
@@ -13,6 +14,7 @@ namespace WRMegaCorp
             if (comp != null && !comp.CanBeUsed(out string _))
                 return false;
             comp?.UsedOnce();
+            SoundDefOf.Psycast_Skip_Entry.PlayOneShot(SoundInfo.InMap(caster));
             // 噪音
             GenClamor.DoClamor(CasterPawn, CasterPawn.Position, 10f, ClamorDefOf.Ability);
             // 绘制特效
@@ -25,6 +27,7 @@ namespace WRMegaCorp
             CasterPawn.stances.stunner.StunFor(3, CasterPawn, false, false);
             CasterPawn.Notify_Teleported();
             GenClamor.DoClamor(CasterPawn, currentTarget.Cell, 10f, ClamorDefOf.Ability);
+            SoundDefOf.Psycast_Skip_Exit.PlayOneShot(SoundInfo.InMap(caster));
             return true;
         }
     }
