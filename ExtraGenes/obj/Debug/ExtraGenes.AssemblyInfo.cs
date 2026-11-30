@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ExtraGenes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7470f66f61612ade9fd4fded41cb9dbdf51b8b78")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c6ad64a3dcefd798ef6f90b2e2439248768ffc9")]
 [assembly: System.Reflection.AssemblyProductAttribute("ExtraGenes")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ExtraGenes")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

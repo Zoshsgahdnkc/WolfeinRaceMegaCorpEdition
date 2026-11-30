@@ -45,7 +45,7 @@ namespace WRMegaCorp
         public bool QDepositExploitation_Activated = true;
         public float QDepositExploitation_RewardMul = 1f;
         public float QDepositExploitation_ShareCountMultiplier = 1f;
-        public int QDepositExploitation_ShareIntervalDays = 30;
+        public int QDepositExploitation_ShareIntervalDays = 20;
         public bool QDebtSlave_Activated = true;
         public float QDebtSlave_debtAmountMultiplier = 1f;
         public bool QImplantExperiment_Activated = true;
@@ -54,6 +54,12 @@ namespace WRMegaCorp
         public bool IBlackMarketTradeShip_Activated = true;
         public bool ResistanceReducingFoodRemoveUnwavering = false;
         public bool QTheRescue_Activated = true;
+        public bool QPowerStruggle_Activated = true;
+        public int QPowerStruggle_TotalDays = 30;
+        public float QPowerStruggle_HackingDifficultyMul = 1f;
+        public float QPowerStruggle_RewardMul = 1f;
+        public float QPowerStruggle_RevengeFrequency = 0.4695f;
+        public float QPowerStruggle_RaidStrength = 1f;
         
         
         private Vector2 scrollPosition = Vector2.zero;
@@ -80,11 +86,16 @@ namespace WRMegaCorp
                     QProjectLiquidation_RewardMul = 1f;
                     QDepositExploitation_RewardMul = 1f;
                     QDepositExploitation_ShareCountMultiplier = 1f;
-                    QDepositExploitation_ShareIntervalDays = 30;
+                    QDepositExploitation_ShareIntervalDays = 20;
                     QDebtSlave_debtAmountMultiplier = 1f;
                     HoneyGlazedHamEffectMultiplier_Wolfein = 1f;
                     HoneyGlazedHamEffectMultiplier_NonWolfein = 0.15f;
                     QImplantExperiment_SurgeryInterval = 36f;
+                    QPowerStruggle_TotalDays = 30;
+                    QPowerStruggle_HackingDifficultyMul = 1f;
+                    QPowerStruggle_RewardMul = 1f;
+                    QPowerStruggle_RevengeFrequency = 0.4695f;
+                    QPowerStruggle_RaidStrength = 1f;
                     break;
                 case WRMC_ModSettingsPreset.EASY:
                     DonateSilverMultiplier = 0.75f;
@@ -103,6 +114,11 @@ namespace WRMegaCorp
                     QDepositExploitation_ShareIntervalDays = 15;
                     HoneyGlazedHamEffectMultiplier_Wolfein = 1f;
                     QDebtSlave_debtAmountMultiplier = 0.5f;
+                    QPowerStruggle_TotalDays = 60;
+                    QPowerStruggle_HackingDifficultyMul = 0.5f;
+                    QPowerStruggle_RewardMul = 0.75f;
+                    QPowerStruggle_RevengeFrequency = 0.4695f;
+                    QPowerStruggle_RaidStrength = 0.3f;
                     break;
                 case WRMC_ModSettingsPreset.HARD:
                     DonateSilverMultiplier = 1.5f;
@@ -118,10 +134,15 @@ namespace WRMegaCorp
                     QProjectLiquidation_RebelStrMul = 3f;
                     QProjectLiquidation_RewardMul = 4f;
                     QDepositExploitation_ShareCountMultiplier = 3f;
-                    QDepositExploitation_ShareIntervalDays = 30;
+                    QDepositExploitation_ShareIntervalDays = 20;
                     QDebtSlave_debtAmountMultiplier = 1.25f;
                     HoneyGlazedHamEffectMultiplier_Wolfein = 1f;
                     HoneyGlazedHamEffectMultiplier_NonWolfein = 0.175f;
+                    QPowerStruggle_TotalDays = 30;
+                    QPowerStruggle_HackingDifficultyMul = 1.25f;
+                    QPowerStruggle_RewardMul = 3f;
+                    QPowerStruggle_RevengeFrequency = 0.6f;
+                    QPowerStruggle_RaidStrength = 1f;
                     break;
                 case WRMC_ModSettingsPreset.EXTREME:
                     DonateSilverMultiplier = 3f;
@@ -137,10 +158,15 @@ namespace WRMegaCorp
                     QProjectLiquidation_RebelStrMul = 5f;
                     QProjectLiquidation_RewardMul = 6f;
                     QDepositExploitation_ShareCountMultiplier = 6f;
-                    QDepositExploitation_ShareIntervalDays = 30;
+                    QDepositExploitation_ShareIntervalDays = 20;
                     QDebtSlave_debtAmountMultiplier = 1.5f;
                     HoneyGlazedHamEffectMultiplier_Wolfein = 1f;
                     HoneyGlazedHamEffectMultiplier_NonWolfein = 0.2f;
+                    QPowerStruggle_TotalDays = 30;
+                    QPowerStruggle_HackingDifficultyMul = 2f;
+                    QPowerStruggle_RewardMul = 6f;
+                    QPowerStruggle_RevengeFrequency = 0.75f;
+                    QPowerStruggle_RaidStrength = 1f;
                     break;
             }
         }
@@ -166,7 +192,7 @@ namespace WRMegaCorp
             Scribe_Values.Look<bool>(ref QDepositExploitation_Activated, "QDepositExploitation_Activated", true);
             Scribe_Values.Look<float>(ref QDepositExploitation_RewardMul, "QDepositExploitation_RewardMul", 1f);
             Scribe_Values.Look<float>(ref QDepositExploitation_ShareCountMultiplier, "QDepositExploitation_ShareCountMultiplier", 1f);
-            Scribe_Values.Look<int>(ref QDepositExploitation_ShareIntervalDays, "QDepositExploitation_ShareIntervalDays", 30);
+            Scribe_Values.Look<int>(ref QDepositExploitation_ShareIntervalDays, "QDepositExploitation_ShareIntervalDays", 20);
             Scribe_Values.Look<float>(ref QDebtSlave_debtAmountMultiplier, "QDebtSlave_debtAmountMultiplier", 1f);
             Scribe_Values.Look<bool>(ref QDebtSlave_Activated, "QDebtSlave_Activated", true);
             Scribe_Values.Look<float>(ref HoneyGlazedHamEffectMultiplier_Wolfein, "HoneyGlazedHamEffectMultiplier_Wolfein", 1f);
@@ -178,12 +204,18 @@ namespace WRMegaCorp
             Scribe_Values.Look<bool>(ref ResistanceReducingFoodRemoveUnwavering, "ResistanceReducingFoodRemoveUnwavering", false);
             Scribe_Values.Look<bool>(ref CloseWarningForever, "CloseWarningForever", false);
             Scribe_Values.Look<bool>(ref QTheRescue_Activated, "QTheRescue_Activated", true);
+            Scribe_Values.Look<bool>(ref QPowerStruggle_Activated, "QPowerStruggle_Activated", true);
+            Scribe_Values.Look<int>(ref QPowerStruggle_TotalDays, "QPowerStruggle_TotalDays", 30);
+            Scribe_Values.Look<float>(ref QPowerStruggle_HackingDifficultyMul, "QPowerStruggle_HackingDifficultyMul", 1f);
+            Scribe_Values.Look<float>(ref QPowerStruggle_RewardMul, "QPowerStruggle_RewardMul", 1f);
+            Scribe_Values.Look<float>(ref QPowerStruggle_RevengeFrequency, "QPowerStruggle_RevengeFrequency", 0.4695f);
+            Scribe_Values.Look<float>(ref QPowerStruggle_RaidStrength, "QPowerStruggle_RaidStrength", 1f);
         }
         
         // 绘制模组设置界面的主方法
         public void DoWindowContents(Rect inRect)
         {
-            float height = 1600f;
+            float height = 1800f;
             Rect rect1 = new Rect(inRect.x, inRect.y, inRect.width - 20f, height);
             Widgets.BeginScrollView(inRect, ref this.scrollPosition, rect1);
             var listing = new Listing_Standard();
@@ -291,6 +323,16 @@ namespace WRMegaCorp
             listing.GapLine();
             listing.Label("WRMC.Settings.Quest.TheRescue".Translate());
             listing.CheckboxLabeled("WRMC.Settings.Quest.TheRescue.Activated".Translate(), ref QTheRescue_Activated);
+            listing.GapLine();
+            listing.Label("WRMC.Settings.Quest.PowerStruggle".Translate());
+            listing.CheckboxLabeled("WRMC.Settings.Quest.PowerStruggle.Activated".Translate(), ref QPowerStruggle_Activated);
+            QPowerStruggle_TotalDays = (int) Math.Round(listing.SliderLabeled("WRMC.Settings.Quest.PowerStruggle.TotalDays".Translate() + "\t" + QPowerStruggle_TotalDays, QPowerStruggle_TotalDays, 1, 120));
+            QPowerStruggle_HackingDifficultyMul = listing.SliderLabeled("WRMC.Settings.Quest.PowerStruggle.HackingDifficultyMul".Translate() + "\t" + QPowerStruggle_HackingDifficultyMul.ToStringPercent(), QPowerStruggle_HackingDifficultyMul, 0.01f, 10f);
+            QPowerStruggle_RewardMul = listing.SliderLabeled("WRMC.Settings.Quest.PowerStruggle.RewardMul".Translate() + "\t" + QPowerStruggle_RewardMul.ToStringPercent(), QPowerStruggle_RewardMul, 0.01f, 10f);
+            // 额外计算期望时间，计算快速近似
+            float RevengeEstimatedTime = (48.8f - 44.8f * QPowerStruggle_RevengeFrequency);
+            QPowerStruggle_RevengeFrequency = listing.SliderLabeled("WRMC.Settings.Quest.PowerStruggle.RevengeFrequency".Translate(RevengeEstimatedTime) + "\t" + QPowerStruggle_RevengeFrequency.ToStringPercent(), QPowerStruggle_RevengeFrequency, 0f, 1f);
+            QPowerStruggle_RaidStrength = listing.SliderLabeled("WRMC.Settings.Quest.PowerStruggle.RaidStrengthMul".Translate() + "\t" + QPowerStruggle_RaidStrength.ToStringPercent(), QPowerStruggle_RaidStrength, 0.01f, 10f);
             listing.Gap(3f);
         }
 

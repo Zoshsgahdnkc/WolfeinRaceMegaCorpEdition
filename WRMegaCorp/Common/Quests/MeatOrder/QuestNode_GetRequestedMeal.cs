@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.QuestGen;
-using UnityEngine;
 using Verse;
+using Waylith.Math;
 
 namespace WRMegaCorp
 {

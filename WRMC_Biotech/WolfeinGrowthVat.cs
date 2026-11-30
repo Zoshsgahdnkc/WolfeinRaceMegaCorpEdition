@@ -34,7 +34,7 @@ namespace WRMegaCorp
   private Hediff cachedVatLearning;
   [Unsaved(false)]
   private Effecter bubbleEffecter;
-  private static readonly Texture2D CancelLoadingIcon = ContentFinder<Texture2D>.Get("UI/Designators/Cancel");
+  private static Texture2D CancelLoadingIcon() => ContentFinder<Texture2D>.Get("UI/Designators/Cancel");
   public static readonly CachedTexture InsertPawnIcon = new CachedTexture("UI/Gizmos/InsertPawn");
   public static readonly CachedTexture InsertEmbryoIcon = new CachedTexture("UI/Gizmos/InsertEmbryo");
   private const float BiostarvationGainPerDayNoFood = 0.35f;
@@ -556,7 +556,7 @@ label_5:
         {
             defaultLabel = "CommandCancelGrowth".Translate(),
             defaultDesc = "CommandCancelGrowthDesc".Translate(),
-            icon = CancelLoadingIcon,
+            icon = CancelLoadingIcon(),
             activateSound = SoundDefOf.Designate_Cancel,
             action = delegate
             {
@@ -638,7 +638,7 @@ label_5:
             {
                 defaultLabel = "CommandCancelLoad".Translate(),
                 defaultDesc = "CommandCancelLoadDesc".Translate(),
-                icon = CancelLoadingIcon,
+                icon = CancelLoadingIcon(),
                 activateSound = SoundDefOf.Designate_Cancel,
                 action = delegate
                 {

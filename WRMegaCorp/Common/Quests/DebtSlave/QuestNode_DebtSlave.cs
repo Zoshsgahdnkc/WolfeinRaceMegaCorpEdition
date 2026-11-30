@@ -103,7 +103,7 @@ public class QuestNode_GetMapWithMaxColonists : QuestNode
     private void setMap(Slate slate)
     {
         Map possibleMap = Find.Maps.Where(m => m.IsPlayerHome && isMapSurface(m))
-            .MaxBy(m => m.mapPawns.FreeColonistsCount);
+            .MaxByWithFallback(m => m.mapPawns.FreeColonistsCount);
         if (possibleMap == null)
         {
             WRMC_Utils.LogDebugMessage("No surface player map! Using random instead");

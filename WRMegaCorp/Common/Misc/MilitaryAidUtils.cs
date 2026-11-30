@@ -67,18 +67,34 @@ namespace WRMegaCorp
             List<Pawn> pawns = new List<Pawn>();
             foreach (var c in aidingPawns)
             {
-                var req = new PawnGenerationRequest(
-                    c.Option.kind,
-                    faction,
-                    PawnGenerationContext.NonPlayer,
-                    tile: map.Tile,
-                    forceGenerateNewPawn: false,
-                    allowDead: false,
-                    allowDowned: false,
-                    canGeneratePawnRelations: true,
-                    mustBeCapableOfViolence: true,
-                    biocodeWeaponChance:1f
-                );
+                PawnGenerationRequest req;
+                if (c.Option.kind.RaceProps.Humanlike)
+                {
+                    req = new PawnGenerationRequest(
+                        c.Option.kind,
+                        faction,
+                        tile: map.Tile,
+                        forceGenerateNewPawn: false,
+                        allowDead: false,
+                        allowDowned: false,
+                        canGeneratePawnRelations: true,
+                        mustBeCapableOfViolence: true,
+                        biocodeWeaponChance:1f
+                    );
+                }
+                else
+                {
+                    req = new PawnGenerationRequest(
+                        c.Option.kind,
+                        faction,
+                        tile: map.Tile,
+                        forceGenerateNewPawn: false,
+                        allowDead: false,
+                        allowDowned: false,
+                        canGeneratePawnRelations: true,
+                        mustBeCapableOfViolence: true
+                    );
+                }
                 Pawn p = PawnGenerator.GeneratePawn(req);
                 if (p != null) pawns.Add(p);
             }

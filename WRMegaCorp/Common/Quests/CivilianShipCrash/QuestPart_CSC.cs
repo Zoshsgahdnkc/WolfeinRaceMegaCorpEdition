@@ -26,6 +26,9 @@ namespace WRMegaCorp
             this.pos = pos;
             this.quest = quest;
         }
+        public QuestPart_CSC()
+        {
+        }
 
         // 接受信号后处理逻辑的部分
         public override void Notify_QuestSignalReceived(Signal signal)
@@ -66,6 +69,7 @@ namespace WRMegaCorp
             base.ExposeData();
             Scribe_Values.Look(ref shipChunkCount, "shipChunkCount");
             Scribe_Values.Look(ref signalTag, "signalTag");
+            Scribe_Values.Look(ref pos, "pos");
             Scribe_References.Look(ref map, "map");
         }
         

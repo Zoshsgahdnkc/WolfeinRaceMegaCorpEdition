@@ -8,3 +8,5 @@ C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.csproj.Core
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.sourcelink.json
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.dll
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\WRMC_VEF.pdb
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\refint\WRMC_VEF.dll
+C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_VEF\obj\VEF\ref\WRMC_VEF.dll
