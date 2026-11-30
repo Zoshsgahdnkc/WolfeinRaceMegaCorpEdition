@@ -8,7 +8,5 @@ C:\Users\29879\RiderProjects\ClassLibrary1\WRMegaCorp\obj\Debug\WRMegaCorp.cspro
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMegaCorp\obj\Debug\WRMegaCorp.dll
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMegaCorp\obj\Debug\WRMegaCorp.pdb
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMegaCorp\obj\Debug\WRMegaCorp.sourcelink.json
-C:\Users\29879\RiderProjects\ClassLibrary1\WRMegaCorp\obj\Debug\refint\WRMegaCorp.dll
-C:\Users\29879\RiderProjects\ClassLibrary1\WRMegaCorp\obj\Debug\ref\WRMegaCorp.dll
 D:\SteamLibrary\steamapps\common\RimWorld\Mods\Wolfein Race MegaCorp Edition\1.7\Assemblies\WRMegaCorp.dll
 D:\SteamLibrary\steamapps\common\RimWorld\Mods\Wolfein Race MegaCorp Edition\1.7\Assemblies\WRMegaCorp.pdb

@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "RCPkz+x8nkE=",
+  "dgSpecHash": "eh5nD1L6e9U=",
   "success": true,
   "projectFilePath": "C:\\Users\\29879\\RiderProjects\\ClassLibrary1\\WRMC_Biotech\\WRMC_Biotech.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\29879\\.nuget\\packages\\netstandard.library.ref\\2.1.0\\netstandard.library.ref.2.1.0.nupkg.sha512"
+  ],
   "logs": []
 }

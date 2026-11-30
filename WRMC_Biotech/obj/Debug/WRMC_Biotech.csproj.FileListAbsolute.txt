@@ -8,7 +8,5 @@ C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_Biotech\obj\Debug\WRMC_Biotech.c
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_Biotech\obj\Debug\WRMC_Biotech.dll
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_Biotech\obj\Debug\WRMC_Biotech.pdb
 C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_Biotech\obj\Debug\WRMC_Biotech.sourcelink.json
-C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_Biotech\obj\Debug\refint\WRMC_Biotech.dll
-C:\Users\29879\RiderProjects\ClassLibrary1\WRMC_Biotech\obj\Debug\ref\WRMC_Biotech.dll
 D:\SteamLibrary\steamapps\common\RimWorld\Mods\Wolfein Race MegaCorp Edition\OptionalLoaded\Biotech\1.7\Assemblies\WRMC_Biotech.dll
 D:\SteamLibrary\steamapps\common\RimWorld\Mods\Wolfein Race MegaCorp Edition\OptionalLoaded\Biotech\1.7\Assemblies\WRMC_Biotech.pdb
