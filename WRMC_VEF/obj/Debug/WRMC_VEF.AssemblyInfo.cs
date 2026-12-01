@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WRMC_VEF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c6ad64a3dcefd798ef6f90b2e2439248768ffc9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+347d271c1e48e07653e2f90114ccdcccd5fc308b")]
 [assembly: System.Reflection.AssemblyProductAttribute("WRMC_VEF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WRMC_VEF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

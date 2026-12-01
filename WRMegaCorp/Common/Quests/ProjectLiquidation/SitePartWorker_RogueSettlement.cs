@@ -66,9 +66,9 @@ public class SitePartWorker_RogueSettlement: SitePartWorker_Outpost
             wo.StoredLabel = label;
             if (wo.TryGetComponent(out TimeoutAndTurnMegaCorpComp comp))
             {
-                if (WRMC_Utils.DebugMode) comp.StartTimeout(900);
-                // 超时15天
-                else comp.StartTimeout(900000);
+                if (WRMC_Utils.DebugMode && DebugSettings.godMode) comp.StartTimeout(900);
+                // 超时10天
+                else comp.StartTimeout(600000);
             }
             else
             {

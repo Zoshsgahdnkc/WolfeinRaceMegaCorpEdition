@@ -62,7 +62,11 @@ public class RoomContents_GrowthVatChamber: RoomContentsWorker
                 clothes.compQuality.SetQuality(QualityCategory.Normal, null);
                 baby.apparel.Wear(clothes);
                 baby.mindState.WillJoinColonyIfRescued = true;
-
+                if (baby.ageTracker.canGainGrowthPoints)
+                {
+                    baby.ageTracker.growthPoints += 50;
+                }
+                
                 vat.SelectedPawn = baby;
                 vat.innerContainer.TryAddOrTransfer(baby);
                 vat.SetSomeNutrition(Rand.Range(1f, 3f));
@@ -105,7 +109,7 @@ public class RoomContents_GrowthVatChamber: RoomContentsWorker
                 {
                     for (int i = 0; i < 4; i++)
                     {
-                        float amount = Rand.Range(7f, 13f);
+                        float amount = Rand.Range(6f, 11f);
                         var damDef = HealthUtility.RandomViolenceDamageType();
                         mother.TakeDamage(new DamageInfo(damDef, amount));
                         // 如果12小时内死亡则不继续

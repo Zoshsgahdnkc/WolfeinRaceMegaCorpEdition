@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WRMC_Biotech")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+592950cfd1178b1c0663fce1cfaa84db3e6ac0a6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+347d271c1e48e07653e2f90114ccdcccd5fc308b")]
 [assembly: System.Reflection.AssemblyProductAttribute("WRMC_Biotech")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WRMC_Biotech")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
