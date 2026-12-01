@@ -42,7 +42,7 @@
         <Private>false</Private>
       </Reference>
       <Reference Include="Wolfein">
-        <HintPath>D:\SteamLibrary\steamapps\workshop\content\294100\3473140562\1.6\Assemblies\Wolfein.dll</HintPath>
+        <HintPath>D:\SteamLibrary\steamapps\workshop\content\294100\3473140562\1.7\Assemblies\Wolfein.dll</HintPath>
         <Private>false</Private>
       </Reference>
     </ItemGroup>

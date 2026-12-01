@@ -28,7 +28,7 @@
         <Private>false</Private>
       </Reference>
       <Reference Include="AncotLibrary">
-        <HintPath>D:\SteamLibrary\steamapps\workshop\content\294100\2988801276\1.6\Assemblies\AncotLibrary.dll</HintPath>
+        <HintPath>D:\SteamLibrary\steamapps\workshop\content\294100\2988801276\1.7\Assemblies\AncotLibrary.dll</HintPath>
         <Private>false</Private>
       </Reference>
       <Reference Include="Assembly-CSharp">

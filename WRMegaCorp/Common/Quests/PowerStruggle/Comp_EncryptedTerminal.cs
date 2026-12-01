@@ -73,6 +73,7 @@ public class Comp_EncryptedTerminal: ThingComp
     {
         base.PostExposeData();
         Scribe_Values.Look(ref malwareInstalled, "malwareInstalled");
+        Scribe_Values.Look(ref defence, "defence");
         Scribe_References.Look(ref quest, "quest");
     }
     

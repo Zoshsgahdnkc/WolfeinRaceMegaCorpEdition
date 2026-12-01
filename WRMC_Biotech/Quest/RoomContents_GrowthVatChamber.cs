@@ -62,6 +62,10 @@ public class RoomContents_GrowthVatChamber: RoomContentsWorker
                 clothes.compQuality.SetQuality(QualityCategory.Normal, null);
                 baby.apparel.Wear(clothes);
                 baby.mindState.WillJoinColonyIfRescued = true;
+                if (baby.ageTracker.canGainGrowthPoints)
+                {
+                    baby.ageTracker.growthPoints += 50;
+                }
 
                 vat.SelectedPawn = baby;
                 vat.innerContainer.TryAddOrTransfer(baby);
